@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Beasiswa Terpusat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#14b8a6', secondary: '#64748b', dark: '#0f172a' } } } }
+  </script>
+</head>
+<body class="text-slate-800">
+  <div id="header"></div>
+  <div id="hero"></div>
+  <div id="about"></div>
+  <div id="portfolio"></div>
+  <div id="contact"></div>
+  <div id="footer"></div>
+
+  <script>
+    async function loadComponent(id, file) {
+      const res = await fetch(file);
+      document.getElementById(id).innerHTML = await res.text();
+    }
+    loadComponent('header', 'header.html');
+    loadComponent('hero', 'hero.html');
+    loadComponent('about', 'about.html');
+    loadComponent('portfolio', 'portfolio.html');
+    loadComponent('contact', 'contact.html');
+    loadComponent('footer', 'footer.html');
+  </script>
+</body>
+</html>
